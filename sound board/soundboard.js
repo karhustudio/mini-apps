@@ -679,20 +679,6 @@
       }
     });
 
-    // 9. Standalone Offline HTML Downloader
-    document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
-      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "joulunaidend-cue-player.html";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("Saved standalone HTML file!");
-    });
 
     // Initialize UI on load
     updateUI();
