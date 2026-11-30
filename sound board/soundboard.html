@@ -21,11 +21,11 @@
       <div class="flex items-center gap-2.5">
         <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 text-lg">🎄</span>
         <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-          Jõulunäidend <span class="text-amber-400 font-semibold">Sound Cue Player</span>
+          Christmas play <span class="text-amber-400 font-semibold">Sound Board</span>
         </h1>
       </div>
       <p class="text-xs sm:text-sm text-slate-400 mt-1">
-        One-button <kbd class="px-1.5 py-0.5 text-xs font-semibold text-amber-300 bg-slate-800 border border-slate-700 rounded">SPACE</kbd> stage controller &bull; Built-in demo chimes active until MP3/WAV files are loaded
+        Just press <kbd class="px-1.5 py-0.5 text-xs font-semibold text-amber-300 bg-slate-800 border border-slate-700 rounded">SPACE</kbd> 
       </p>
     </div>
 
@@ -39,13 +39,6 @@
         <input id="bulkFileInput" type="file" accept="audio/*" multiple class="hidden" />
       </label>
 
-      <!-- Download Offline Standalone HTML -->
-      <button id="downloadHtmlBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 active:scale-[0.99] text-amber-300 text-xs sm:text-sm font-semibold border border-amber-500/30 transition" title="Save this exact player as an offline HTML file">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-        </svg>
-        <span>Save Offline HTML</span>
-      </button>
     </div>
   </header>
 
@@ -135,7 +128,7 @@
     <section class="space-y-2.5">
       <div class="flex items-center justify-between px-1">
         <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">
-          Script Cue Sequence (Click any row to jump &bull; Adjust fade times anytime)
+          Song list
         </h3>
         <span id="toastMessage" class="text-xs font-semibold text-emerald-400 opacity-0 transition-opacity duration-300"></span>
       </div>
@@ -154,7 +147,6 @@
       <span class="ml-2"><kbd class="px-1.5 py-0.5 bg-slate-900 border border-slate-700 rounded text-slate-300">&uarr;/&darr;</kbd> Master Volume</span>
       <span class="ml-2"><kbd class="px-1.5 py-0.5 bg-slate-900 border border-slate-700 rounded text-slate-300">Esc</kbd> Hard Stop</span>
     </div>
-    <div>Tailored for <span class="text-slate-400 font-medium">Jõulunäidend</span> (6 Actors + Jutustaja)</div>
   </footer>
 
   <script src="soundboard.js" defer></script>
