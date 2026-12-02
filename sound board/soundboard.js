@@ -14,6 +14,7 @@
         keywords: ["jingle", "bells", "1"],
         fadeIn: 4.0,
         fadeOut: 5.0,
+        volume: 30,
         loop: false,
         fileName: "Jingle-Bells.mp3",
         audioUrl: "audio/Jingle-Bells.mp3",
@@ -26,8 +27,9 @@
         scene: "2. → 3. stseen: Võlukapp",
         hint: "Jõuluvana steps into the magic cabinet. Fade out on scarf toss / Varga kodu.",
         keywords: ["santa", "disappear", "kapp", "2"],
-        fadeIn: 3.0,
+        fadeIn: 0.0,
         fadeOut: 3.0,
+        volume: 100,
         loop: false,
         fileName: "Santa-disappears.mp3",
         audioUrl: "audio/Santa-disappears.mp3",
@@ -42,6 +44,7 @@
         keywords: ["finding", "loits", "spell", "3"],
         fadeIn: 3.0,
         fadeOut: 3.0,
+        volume: 50,
         loop: false,
         fileName: "Finding-santa.mp3",
         audioUrl: "audio/Finding-santa.mp3",
@@ -56,6 +59,7 @@
         keywords: ["thief", "gift", "kingitus", "4"],
         fadeIn: 3.0,
         fadeOut: 3.0,
+        volume: 50,
         loop: false,
         fileName: "Thief-gift.mp3",
         audioUrl: "audio/Thief-gift.mp3",
@@ -70,6 +74,7 @@
         keywords: ["wish", "merry", "finale", "lopp", "5"],
         fadeIn: 3.0,
         fadeOut: 4.0,
+        volume: 60,
         loop: false,
         fileName: "We-wish-you-a-merry-christmas.mp3",
         audioUrl: "audio/We-wish-you-a-merry-christmas.mp3",
@@ -231,10 +236,11 @@
       }
     }
 
-    // 4. Unified Gain Setter (applies normalized 0..1 gain * masterVolume)
+    // 4. Unified Gain Setter (applies normalized gain * cue volume * master volume)
     function applyGain(normalizedGain) {
       currentGain = Math.max(0, Math.min(1, normalizedGain));
-      const effectiveVolume = currentGain * masterVolume;
+      const cueVolume = cues[currentCueIndex].volume / 100;
+      const effectiveVolume = currentGain * cueVolume * masterVolume;
 
       if (activeHtmlAudio) {
         activeHtmlAudio.volume = Math.max(0, Math.min(1, effectiveVolume));
@@ -504,9 +510,30 @@
         leftDiv.appendChild(badge);
         leftDiv.appendChild(infoDiv);
 
-        // Right side: Fade duration controls & File attachment
+        // Right side: Fade/volume controls & File attachment
         const rightDiv = document.createElement("div");
         rightDiv.className = "flex flex-wrap items-center gap-3 sm:gap-4 pl-12 md:pl-0";
+
+        // Cue Volume Input
+        const volumeWrap = document.createElement("label");
+        volumeWrap.className = "flex items-center gap-1.5 text-xs text-slate-400 bg-slate-950/70 px-2.5 py-1.5 rounded-xl border border-slate-800";
+        volumeWrap.innerHTML = `<span>Vol:</span>`;
+        const volumeInput = document.createElement("input");
+        volumeInput.type = "number";
+        volumeInput.min = "0";
+        volumeInput.max = "100";
+        volumeInput.step = "1";
+        volumeInput.value = cue.volume;
+        volumeInput.className = "w-12 bg-transparent text-amber-300 font-mono font-bold text-right focus:outline-none";
+        volumeInput.onchange = (e) => {
+          cue.volume = Math.max(0, Math.min(100, parseInt(e.target.value, 10) || 0));
+          if (idx === currentCueIndex) {
+            applyGain(currentGain);
+          }
+          updateUI();
+        };
+        volumeWrap.appendChild(volumeInput);
+        volumeWrap.appendChild(document.createTextNode("%"));
 
         // Fade In Input
         const fadeInWrap = document.createElement("label");
@@ -572,6 +599,7 @@
         fileLabel.appendChild(fileText);
         fileLabel.appendChild(fileInput);
 
+        rightDiv.appendChild(volumeWrap);
         rightDiv.appendChild(fadeInWrap);
         rightDiv.appendChild(fadeOutWrap);
         rightDiv.appendChild(fileLabel);
